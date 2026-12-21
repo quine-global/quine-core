@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   project.name = "pluto";
 
   networks.pluto.external = false;

@@ -31,7 +31,12 @@
         UseRoutes = false;
       };
       routes = [
-        {routeConfig = {Gateway = "172.31.1.1"; GatewayOnLink = true;};}
+        {
+          routeConfig = {
+            Gateway = "172.31.1.1";
+            GatewayOnLink = true;
+          };
+        }
       ];
     };
   };

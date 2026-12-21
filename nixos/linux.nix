@@ -134,9 +134,7 @@ in {
   systemd.services.gitea-runner-ubuntu = {
     after = ["arion-forgejo.service"];
     wants = ["arion-forgejo.service"];
-    environment.PATH = lib.mkForce (
-      "${pkgs.podman}/bin:${pkgs.git}/bin:${pkgs.nodejs}/bin:/run/current-system/sw/bin:/run/wrappers/bin"
-    );
+    environment.PATH = lib.mkForce "${pkgs.podman}/bin:${pkgs.git}/bin:${pkgs.nodejs}/bin:/run/current-system/sw/bin:/run/wrappers/bin";
     serviceConfig = {
       DynamicUser = lib.mkForce false;
       User = lib.mkForce "gitea-runner";
@@ -322,7 +320,7 @@ in {
     "acme-selfsigned-www.bobs-hobby.com.service"
     "acme-selfsigned-hyper.quineglobal.com.service"
     "acme-selfsigned-forge.quinefoundation.com.service"
-"acme-selfsigned-webdav.bobs-home.com.service"
+    "acme-selfsigned-webdav.bobs-home.com.service"
     "acme-selfsigned-pluto.bobs-home.com.service"
     "acme-selfsigned-paperless.bobs-home.com.service"
   ];

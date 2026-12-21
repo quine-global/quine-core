@@ -1,0 +1,25 @@
+# Checks that every .nix file is formatted as alejandra does it. To fix a
+# failure, run `alejandra .` (`nix run nixpkgs#alejandra -- .`). The nixpkgs commit pins
+# alejandra (4.1.0), so a new version can't fail files nobody touched.
+name: nix-format
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.nix', '.forgejo/workflows/nix-format.yml']
+  pull_request:
+    paths: ['**.nix', '.forgejo/workflows/nix-format.yml']
+  workflow_dispatch:
+
+jobs:
+  alejandra:
+    # kamrui: a NixOS host. Not runner-x86-linux-any: nuknuk's runner has a
+    # read-only Nix store, so it can't fetch alejandra.
+    runs-on: runner-x86-linux-small
+    steps:
+      - uses: https://forge.in.quineglobal.com/quine-global/mirror-actions-checkout@v4
+      - name: Check formatting
+        # By path, and with flakes turned on, as the runner's jobs have neither.
+        run: >-
+          /run/current-system/sw/bin/nix --extra-experimental-features 'nix-command flakes'
+          run github:NixOS/nixpkgs/1a164748c5d5451df848db85587cb879247d700a#alejandra -- --check .

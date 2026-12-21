@@ -16,7 +16,10 @@
   }: {
     extraGroups = extraGroups ++ [username];
 
-    home-manager.users.${username} = if enableHomeManager then homeConfig else {};
+    home-manager.users.${username} =
+      if enableHomeManager
+      then homeConfig
+      else {};
 
     users.users.${username} = {
       isNormalUser = isNormalUser;

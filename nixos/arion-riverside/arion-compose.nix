@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   # Example multi-service web app: WordPress + MySQL.
   # Replace the image and env vars for your own application.
   project.name = "riverside";

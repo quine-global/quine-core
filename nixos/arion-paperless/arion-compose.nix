@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   project.name = "paperless";
 
   networks.paperless.external = false;

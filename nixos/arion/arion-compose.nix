@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   project.name = "forgejo";
   networks = {
     forgejo = {
